@@ -15,6 +15,13 @@ import OnlineAdmissionEnquiry from './pages/OnlineAdmissionEnquiry';
 import CbseStudentCorner from './pages/CbseStudentCorner';
 import EuroKids from './pages/EuroKids';
 import PrePrimary from './pages/PrePrimary';
+import AcademicCalendar from './pages/AcademicCalendar';
+import InfoCorner from './pages/InfoCorner';
+import SchoolTiming from './pages/SchoolTiming';
+import ExaminationModule from './pages/ExaminationModule';
+import OnlineFees from './pages/OnlineFees';
+import AcademicAwards from './pages/AcademicAwards';
+import CompetitionInfo from './pages/CompetitionInfo';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -98,6 +105,34 @@ export default function App() {
         <Route
           path="/online-admission-enquiry"
           element={<OnlineAdmissionEnquiry onOpenEnquiry={() => setEnquiryOpen(true)} />}
+        />
+        <Route
+          path="/academic-calendar"
+          element={<AcademicCalendar onOpenEnquiry={() => setEnquiryOpen(true)} />}
+        />
+        <Route
+          path="/info-corner"
+          element={<InfoCorner onOpenEnquiry={() => setEnquiryOpen(true)} />}
+        />
+        <Route
+          path="/school-timing"
+          element={<SchoolTiming onOpenEnquiry={() => setEnquiryOpen(true)} />}
+        />
+        <Route
+          path="/examination-module"
+          element={<ExaminationModule onOpenEnquiry={() => setEnquiryOpen(true)} />}
+        />
+        <Route
+          path="/online-fees"
+          element={<OnlineFees onOpenEnquiry={() => setEnquiryOpen(true)} />}
+        />
+        <Route
+          path="/academic-awards"
+          element={<AcademicAwards onOpenEnquiry={() => setEnquiryOpen(true)} />}
+        />
+        <Route
+          path="/competition-info"
+          element={<CompetitionInfo onOpenEnquiry={() => setEnquiryOpen(true)} />}
         />
       </Routes>
 
