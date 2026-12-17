@@ -1,0 +1,338 @@
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.7s ease-in-out;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(38, 92, 79, 0.62) 0%,
+    rgba(38, 92, 79, 0.42) 50%,
+    rgba(38, 92, 79, 0.72) 100%
+  );
+  z-index: 1;
+}
+
+/* Clean Main Navigation Bar */
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-md);
+  border-bottom: 1px solid var(--ehs-border);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 13px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Horizontal Brand Lockup */
+.logo-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.logo-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ehs-green), var(--ehs-green-light));
+  color: var(--ehs-white);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 22px;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ehs-gold);
+  flex-shrink: 0;
+}
+
+.logo-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  color: var(--ehs-green-dark);
+  line-height: 1.1;
+}
+
+.logo-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ehs-green);
+}
+
+.logo-tagline {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--ehs-gold);
+  margin-top: 1px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-item {
+  position: relative;
+  color: var(--ehs-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-item:hover {
+  color: var(--ehs-green);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--ehs-white);
+  min-width: 220px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--ehs-border);
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  z-index: 50;
+}
+
+.nav-item:hover .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ehs-ink);
+  border-bottom: 1px solid var(--ehs-cream);
+  transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-menu a:last-child {
+  border-bottom: none;
+}
+
+.dropdown-menu a:hover {
+  background: var(--ehs-green-soft);
+  color: var(--ehs-green-dark);
+}
+
+/* Spacious Centered Hero Stage */
+.hero-caption-container {
+  position: relative;
+  z-index: 10;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 56px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-main-title {
+  color: var(--ehs-white);
+  font-size: clamp(32px, 4.6vw, 54px);
+  font-weight: 700;
+  line-height: 1.16;
+  margin-bottom: 16px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.24);
+}
+
+.hero-sub-title {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.hero-btn-primary {
+  background: linear-gradient(135deg, var(--ehs-gold-bright), var(--ehs-gold));
+  color: var(--ehs-white);
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(217, 119, 87, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(217, 119, 87, 0.45);
+}
+
+.hero-btn-secondary {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  color: var(--ehs-white);
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-2px);
+}
+
+.hero-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hero-dot.active {
+  width: 26px;
+  background: var(--ehs-gold-bright);
+}
+
+/* Streamlined Bottom News Strip */
+.latest-news-bar {
+  position: relative;
+  z-index: 15;
+  background-color: var(--ehs-green);
+  color: var(--ehs-white);
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.news-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.latest-news-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ehs-gold);
+  color: var(--ehs-white);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  flex-shrink: 0;
+}
+
+.news-items-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.news-items-row::-webkit-scrollbar {
+  display: none;
+}
+
+.news-ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.news-date-pill {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--ehs-white);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.news-ticker-text {
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 360px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.news-read-more {
+  color: var(--ehs-gold-bright);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 980px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+}

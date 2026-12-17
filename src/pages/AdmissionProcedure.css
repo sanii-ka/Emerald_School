@@ -1,0 +1,148 @@
+.admission-main-content {
+  background-color: var(--ehs-cream);
+  padding: 56px 0 80px 0;
+  min-height: 400px;
+}
+
+.admission-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.admission-card {
+  background-color: var(--ehs-white);
+  border: 1px solid var(--ehs-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 42px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
+
+.admission-section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ehs-green-dark);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.admission-section-heading:first-child {
+  margin-top: 0;
+}
+
+.admission-text {
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: var(--ehs-muted);
+  margin-bottom: 14px;
+}
+
+.admission-text strong {
+  font-weight: 700;
+  color: var(--ehs-green);
+}
+
+.admission-doc-list {
+  margin-bottom: 16px;
+  padding-left: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 24px;
+}
+
+.admission-doc-list li {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ehs-ink);
+  background-color: var(--ehs-cream);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--ehs-gold);
+}
+
+.table-group-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--ehs-green-dark);
+  margin-top: 28px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.table-responsive-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ehs-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.ehs-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  color: var(--ehs-ink);
+  background-color: var(--ehs-white);
+}
+
+.ehs-data-table th,
+.ehs-data-table td {
+  border: 1px solid var(--ehs-border);
+  padding: 11px 16px;
+  vertical-align: middle;
+}
+
+.ehs-data-table thead tr:first-child th {
+  background-color: var(--ehs-green);
+  color: var(--ehs-white);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.ehs-data-table thead tr:not(:first-child) th {
+  background-color: var(--ehs-green-soft);
+  color: var(--ehs-green-dark);
+  font-weight: 700;
+}
+
+.ehs-data-table tbody tr:nth-child(even) {
+  background-color: var(--ehs-cream);
+}
+
+.ehs-data-table.left-align th,
+.ehs-data-table.left-align td {
+  text-align: left;
+}
+
+.ehs-data-table.subject-table {
+  max-width: 740px;
+}
+
+.ehs-data-table.subject-table th,
+.ehs-data-table.subject-table td {
+  text-align: center;
+  padding: 9px 14px;
+}
+
+.ehs-data-table.subject-table .group-header {
+  font-weight: 600;
+  color: var(--ehs-green-dark);
+}
+
+.ehs-data-table.subject-table .stream-banner {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+@media (max-width: 760px) {
+  .admission-card {
+    padding: 24px 20px;
+  }
+  .admission-doc-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,101 @@
+.messages-main-content {
+  background-color: var(--ehs-cream);
+  padding: 56px 0 80px 0;
+  min-height: 400px;
+}
+
+.messages-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.leader-block {
+  background-color: var(--ehs-white);
+  border: 1px solid var(--ehs-border);
+  border-left: 5px solid var(--ehs-green);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.leader-block:nth-child(2) {
+  border-left-color: var(--ehs-gold);
+}
+
+.leader-block:nth-child(3) {
+  border-left-color: var(--ehs-slate);
+}
+
+.leader-block:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.leader-block-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ehs-green-dark);
+  margin-bottom: 16px;
+}
+
+.leader-portrait-img {
+  float: left;
+  width: 116px;
+  height: 138px;
+  object-fit: cover;
+  margin-right: 22px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--ehs-green-soft);
+  box-shadow: var(--shadow-sm);
+  background-color: var(--ehs-cream);
+}
+
+.leader-message-body {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ehs-muted);
+  text-align: justify;
+}
+
+.leader-salutation {
+  display: block;
+  font-weight: 600;
+  color: var(--ehs-ink);
+  margin-bottom: 8px;
+}
+
+.leader-signoff {
+  clear: both;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ehs-border);
+  font-size: 13.5px;
+  color: var(--ehs-muted);
+}
+
+.leader-signoff-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ehs-green-dark);
+  margin-top: 2px;
+}
+
+@media (max-width: 680px) {
+  .leader-block {
+    padding: 26px 22px;
+  }
+  .leader-portrait-img {
+    width: 92px;
+    height: 110px;
+    margin-right: 16px;
+  }
+}
