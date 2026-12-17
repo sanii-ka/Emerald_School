@@ -25,6 +25,23 @@ export default function InnerNavbar({ onOpenEnquiry }) {
         return '/pre-primary';
       case 'Online Admission Enquiry':
         return '/online-admission-enquiry';
+      case 'Academic Planner':
+      case 'Academic Calendar':
+        return '/academic-calendar';
+      case 'Info Corner':
+        return '/info-corner';
+      case 'School Timings':
+      case 'School Timing':
+        return '/school-timing';
+      case 'Examination Module':
+        return '/examination-module';
+      case 'Online Fees Pay':
+      case 'Online Fees Payment':
+        return '/online-fees';
+      case 'Academic Awards':
+        return '/academic-awards';
+      case 'Competition Info':
+        return '/competition-info';
       default:
         return null;
     }
@@ -35,6 +52,16 @@ export default function InnerNavbar({ onOpenEnquiry }) {
     { label: 'Online Admission Enquiry', path: '/online-admission-enquiry' },
     { label: 'EuroKids', path: '/euro-kids' },
     { label: 'Pre-Primary', path: '/pre-primary' },
+  ];
+
+  const educationalInfoItems = [
+    { label: 'Academic Planner', path: '/academic-calendar' },
+    { label: 'Info Corner', path: '/info-corner' },
+    { label: 'School Timings', path: '/school-timing' },
+    { label: 'Examination Module', path: '/examination-module' },
+    { label: 'Online Fees Pay', path: '/online-fees' },
+    { label: 'Academic Awards', path: '/academic-awards' },
+    { label: 'Competition Info', path: '/competition-info' },
   ];
 
   return (
@@ -57,6 +84,8 @@ export default function InnerNavbar({ onOpenEnquiry }) {
                 <Link to="/about-ehs">{item.label}</Link>
               ) : item.label === 'ADMISSIONS' ? (
                 <Link to="/admission-procedure">{item.label}</Link>
+              ) : item.label === 'EDUCATIONAL INFO' ? (
+                <Link to="/academic-calendar">{item.label}</Link>
               ) : (
                 <a href={item.href}>{item.label}</a>
               )}
@@ -64,6 +93,18 @@ export default function InnerNavbar({ onOpenEnquiry }) {
               {item.label === 'ADMISSIONS' ? (
                 <div className="inner-dropdown-menu">
                   {admissionItems.map((sub) => (
+                    <Link
+                      key={sub.label}
+                      to={sub.path}
+                      style={{ display: 'block', width: '100%' }}
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : item.label === 'EDUCATIONAL INFO' ? (
+                <div className="inner-dropdown-menu">
+                  {educationalInfoItems.map((sub) => (
                     <Link
                       key={sub.label}
                       to={sub.path}
