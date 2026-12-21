@@ -10,9 +10,17 @@
   min-height: 440px;
   display: flex;
   align-items: center;
+  overflow: hidden;
+  background-color: #183e34;
+}
+
+.pp-hero-bg-layer {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: center;
-  overflow: hidden;
+  z-index: 0;
+  will-change: transform;
 }
 
 .pp-hero-overlay {
@@ -35,7 +43,6 @@
   margin: 0 auto;
   padding: 64px 24px;
   color: #ffffff;
-  animation: ppFadeUp 0.65s ease-out both;
 }
 
 .pp-hero-label {
@@ -119,6 +126,8 @@
 }
 
 .pp-filter-btn {
+  position: relative;
+  overflow: hidden;
   background: #ffffff;
   color: var(--ehs-ink, #1e2926);
   border: 1px solid var(--ehs-border, #e3ded5);
@@ -127,19 +136,33 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
 }
 
 .pp-filter-btn:hover {
   border-color: var(--ehs-green, #2d6a5b);
   color: var(--ehs-green, #2d6a5b);
+  transform: translateY(-1px);
 }
 
 .pp-filter-btn.active {
-  background: var(--ehs-green, #2d6a5b);
+  background: transparent;
   border-color: var(--ehs-green, #2d6a5b);
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(45, 106, 91, 0.2);
+}
+
+.pp-filter-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ehs-green, #2d6a5b);
+  z-index: 0;
+}
+
+.pp-filter-label {
+  position: relative;
+  z-index: 1;
 }
 
 .pp-activities-grid {
@@ -155,8 +178,7 @@
   border: 1px solid var(--ehs-border, #e3ded5);
   box-shadow: 0 4px 16px rgba(30, 41, 38, 0.06);
   cursor: pointer;
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-  animation: ppFadeUp 0.5s ease-out both;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
 .pp-activity-card:hover {
@@ -225,7 +247,6 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  animation: ppFadeIn 0.22s ease-out both;
 }
 
 .pp-lightbox-window {
@@ -236,7 +257,6 @@
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  animation: ppModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .pp-lightbox-header {
@@ -277,7 +297,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: ppFadeIn 0.35s ease-out both;
 }
 
 .pp-lightbox-arrow {

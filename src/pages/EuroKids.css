@@ -10,10 +10,17 @@
   min-height: 460px;
   display: flex;
   align-items: center;
+  overflow: hidden;
+  background-color: #183e34;
+}
+
+.ek-hero-bg-layer {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: center;
-  overflow: hidden;
-  transition: background-image 0.7s ease-in-out;
+  z-index: 0;
+  will-change: transform, opacity;
 }
 
 .ek-hero-overlay {
@@ -43,7 +50,6 @@
 
 .ek-hero-left {
   color: #ffffff;
-  animation: ekSlideUp 0.65s ease-out both;
 }
 
 .ek-brand-label {
@@ -131,7 +137,6 @@
   border-radius: 18px;
   padding: 24px;
   color: #ffffff;
-  animation: ekSlideUp 0.65s ease-out 0.12s both;
 }
 
 .ek-glass-tag {
@@ -180,8 +185,7 @@
   padding: 22px 16px;
   text-align: center;
   box-shadow: 0 2px 10px rgba(30, 41, 38, 0.04);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  animation: ekSlideUp 0.55s ease-out both;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
 .ek-pillar-card:hover {
@@ -296,7 +300,6 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  animation: ekFadeIn 0.22s ease-out both;
 }
 
 .ek-lightbox-window {
@@ -307,7 +310,6 @@
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  animation: ekModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .ek-lightbox-header {
@@ -348,7 +350,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: ekFadeIn 0.35s ease-out both;
 }
 
 .ek-lightbox-arrow {

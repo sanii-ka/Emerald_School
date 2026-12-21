@@ -7,6 +7,7 @@
   --ehs-green-soft: #eaf2ef;
   --ehs-gold: #d97757;
   --ehs-gold-bright: #e58a6b;
+  --ehs-gold-soft: #fdf0eb;
   --ehs-slate: #2f6356;
   --ehs-cream: #faf7f2;
   --ehs-white: #ffffff;
@@ -94,13 +95,18 @@ ul {
   gap: 10px;
   box-shadow: 0 8px 24px rgba(30, 41, 38, 0.14);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
 .floating-admission-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.02);
   border-color: var(--ehs-gold);
-  box-shadow: 0 12px 28px rgba(30, 41, 38, 0.18);
+  box-shadow: 0 14px 32px rgba(30, 41, 38, 0.2);
+}
+
+.floating-admission-card:active {
+  transform: translateY(-1px) scale(0.99);
 }
 
 .floating-admission-icon {
@@ -156,12 +162,14 @@ ul {
   font-size: 14px;
   font-weight: 700;
   box-shadow: 0 6px 18px rgba(45, 106, 91, 0.25);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
 }
 
 .floating-scroll-tab:hover {
   background-color: var(--ehs-gold);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(217, 119, 87, 0.32);
 }
 
 /* Educational Page Splash Loader */

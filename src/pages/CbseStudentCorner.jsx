@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
   GraduationCap,
@@ -12,6 +13,8 @@ import {
 } from 'lucide-react';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import { Reveal, TextReveal, AnimatedDivider } from '../components/MotionPrimitives';
+import { EASE_LUXURY } from '../utils/motionConstants';
 import './CbseStudentCorner.css';
 
 const categories = ['All', 'Academics', 'Portals', 'Assessments'];
@@ -103,58 +106,81 @@ export default function CbseStudentCorner({ onOpenEnquiry }) {
     <div className="cbse-page-wrapper">
       <InnerNavbar onOpenEnquiry={onOpenEnquiry} />
 
-      <section className="cbse-hero-banner">
+      <section className="cbse-hero-banner ehs-banner-ambient">
         <div className="cbse-hero-inner">
-          <h1 className="cbse-hero-title">CBSE Student Corner</h1>
-          <p className="cbse-hero-subtitle">
-            Official syllabi, study materials, NCERT libraries, Saraansh tracking, and board
-            results for students and parents.
-          </p>
+          <TextReveal text="CBSE Student Corner" as="h1" className="cbse-hero-title" immediate />
+          <AnimatedDivider delay={0.14} color="var(--ehs-gold-bright)" />
+          <Reveal variant="fadeUp" immediate delay={0.18}>
+            <p className="cbse-hero-subtitle" style={{ marginTop: '14px' }}>
+              Official syllabi, study materials, NCERT libraries, Saraansh tracking, and board
+              results for students and parents.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <main className="cbse-main-container">
-        <div className="cbse-filter-tabs">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={`cbse-filter-btn ${activeCategory === cat ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <div className="cbse-resources-grid">
-          {filteredResources.map((item, idx) => {
-            const IconComp = item.icon;
+        <Reveal variant="fadeUp" immediate delay={0.15} className="cbse-filter-tabs">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
             return (
-              <a
-                key={item.id}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cbse-resource-card"
-                style={{ animationDelay: `${idx * 0.05}s` }}
+              <button
+                key={cat}
+                type="button"
+                className={`cbse-filter-btn ${isActive ? 'active' : ''}`}
+                onClick={() => setActiveCategory(cat)}
               >
-                <div>
-                  <div className="cbse-card-icon-wrap">
-                    <IconComp size={22} />
-                  </div>
-                  <div className="cbse-card-category">{item.category}</div>
-                  <h3 className="cbse-card-title">{item.title}</h3>
-                  <p className="cbse-card-desc">{item.description}</p>
-                </div>
-
-                <span className="cbse-card-link">
-                  Open Link <ArrowUpRight size={15} />
-                </span>
-              </a>
+                {isActive && (
+                  <motion.span
+                    layoutId="cbseFilterPill"
+                    className="cbse-filter-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                  />
+                )}
+                <span className="cbse-filter-label">{cat}</span>
+              </button>
             );
           })}
-        </div>
+        </Reveal>
+
+        <motion.div layout className="cbse-resources-grid">
+          <AnimatePresence mode="popLayout">
+            {filteredResources.map((item, idx) => {
+              const IconComp = item.icon;
+              return (
+                <motion.a
+                  key={item.id}
+                  layout
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cbse-resource-card"
+                  initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{
+                    duration: 0.42,
+                    delay: idx * 0.04,
+                    ease: EASE_LUXURY,
+                  }}
+                >
+                  <div>
+                    <div className="cbse-card-icon-wrap">
+                      <IconComp size={22} />
+                    </div>
+                    <div className="cbse-card-category">{item.category}</div>
+                    <h3 className="cbse-card-title">{item.title}</h3>
+                    <p className="cbse-card-desc">{item.description}</p>
+                  </div>
+
+                  <span className="cbse-card-link">
+                    Open Link <ArrowUpRight size={15} />
+                  </span>
+                </motion.a>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </main>
 
       <Footer onOpenEnquiry={onOpenEnquiry} />

@@ -1,6 +1,14 @@
+import { motion } from 'framer-motion';
 import { CreditCard, ShieldAlert, RotateCcw, ArrowRight } from 'lucide-react';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  AnimatedDivider,
+} from '../components/MotionPrimitives';
 import './OnlineFees.css';
 
 const feeRows = [
@@ -34,17 +42,20 @@ export default function OnlineFees({ onOpenEnquiry }) {
     <div className="of-page-wrapper">
       <InnerNavbar onOpenEnquiry={onOpenEnquiry} />
 
-      <section className="of-hero-banner">
+      <section className="of-hero-banner ehs-banner-ambient">
         <div className="of-hero-inner">
-          <h1 className="of-hero-title">Online Fees Payment</h1>
-          <p className="of-hero-subtitle">
-            Fees structure for the academic year 2024–2025, online payment terms, and refund policy.
-          </p>
+          <TextReveal text="Online Fees Payment" as="h1" className="of-hero-title" immediate />
+          <AnimatedDivider delay={0.14} color="var(--ehs-gold-bright)" />
+          <Reveal variant="fadeUp" immediate delay={0.18}>
+            <p className="of-hero-subtitle" style={{ marginTop: '14px' }}>
+              Fees structure for the academic year 2024–2025, online payment terms, and refund policy.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <main className="of-main-container">
-        <div className="of-card" style={{ animationDelay: '0.05s' }}>
+        <Reveal variant="fadeUp" immediate delay={0.08} safe className="of-card">
           <div className="of-card-header">
             <div className="of-card-icon">
               <CreditCard size={20} />
@@ -53,7 +64,7 @@ export default function OnlineFees({ onOpenEnquiry }) {
           </div>
 
           <div className="of-table-wrap">
-            <table className="of-table">
+            <table className="of-table ehs-table-animated">
               <thead>
                 <tr>
                   <th>Class</th>
@@ -76,10 +87,10 @@ export default function OnlineFees({ onOpenEnquiry }) {
               </tbody>
             </table>
           </div>
-        </div>
+        </Reveal>
 
         <div className="of-policy-grid">
-          <div className="of-card" style={{ animationDelay: '0.1s', marginBottom: 0 }}>
+          <Reveal variant="slideLeft" safe className="of-card" style={{ marginBottom: 0 }}>
             <div className="of-card-header">
               <div className="of-card-icon">
                 <ShieldAlert size={20} />
@@ -95,17 +106,17 @@ export default function OnlineFees({ onOpenEnquiry }) {
               terms &amp; conditions at any time without notice.
             </p>
 
-            <div className="of-policy-list">
+            <StaggerGroup className="of-policy-list" stagger={0.06} safe>
               {termsList.map((term, idx) => (
-                <div key={idx} className="of-policy-item">
+                <StaggerItem key={idx} className="of-policy-item" y={10}>
                   <span className="of-policy-num">{idx + 1}</span>
                   <span>{term}</span>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
-          </div>
+            </StaggerGroup>
+          </Reveal>
 
-          <div className="of-card" style={{ animationDelay: '0.15s', marginBottom: 0 }}>
+          <Reveal variant="slideRight" safe delay={0.08} className="of-card" style={{ marginBottom: 0 }}>
             <div className="of-card-header">
               <div className="of-card-icon">
                 <RotateCcw size={20} />
@@ -113,32 +124,38 @@ export default function OnlineFees({ onOpenEnquiry }) {
               <h2 className="of-card-title">Refund Policy</h2>
             </div>
 
-            <div className="of-policy-list">
+            <StaggerGroup className="of-policy-list" stagger={0.06} safe>
               {refundList.map((item, idx) => (
-                <div key={idx} className="of-policy-item">
+                <StaggerItem key={idx} className="of-policy-item" y={10}>
                   <span className="of-policy-num">{idx + 1}</span>
                   <span>{item}</span>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
 
             <div className="of-signoff">
               <strong>Principal</strong>
               <div>Emerald Heights Schools, Akola</div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="of-action-bar" style={{ marginTop: '28px' }}>
+        <Reveal variant="fadeUp" safe delay={0.12} className="of-action-bar" style={{ marginTop: '28px' }}>
           <div className="of-action-text">
             <h3>Ready to Pay Fees?</h3>
             <p>Proceed to the secure portal to complete your installment payment in INR.</p>
           </div>
-          <button type="button" className="of-pay-btn" onClick={handleProceedPayment}>
+          <motion.button
+            type="button"
+            className="of-pay-btn ehs-sheen-btn ehs-arrow-hover"
+            onClick={handleProceedPayment}
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
             <span>Proceed for Payment</span>
-            <ArrowRight size={16} />
-          </button>
-        </div>
+            <ArrowRight size={16} className="ehs-arrow-icon" />
+          </motion.button>
+        </Reveal>
       </main>
 
       <Footer onOpenEnquiry={onOpenEnquiry} />

@@ -1,6 +1,13 @@
 import { Award, Medal, Trophy, Star, CheckCircle2 } from 'lucide-react';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  AnimatedDivider,
+} from '../components/MotionPrimitives';
 import './AcademicAwards.css';
 
 const preNurseryAwards = [
@@ -50,20 +57,23 @@ export default function AcademicAwards({ onOpenEnquiry }) {
     <div className="aa-page-wrapper">
       <InnerNavbar onOpenEnquiry={onOpenEnquiry} />
 
-      <section className="aa-hero-banner">
+      <section className="aa-hero-banner ehs-banner-ambient">
         <div className="aa-hero-inner">
-          <h1 className="aa-hero-title">Academic Awards</h1>
-          <p className="aa-hero-subtitle">
-            To motivate and encourage, the school honours its students by awarding Academic Prizes,
-            Merit Certificates, and Scholar Badges. (The grading for Personal and Social Qualities,
-            Attitudes and Values will be on a five point scale.)
-          </p>
+          <TextReveal text="Academic Awards" as="h1" className="aa-hero-title" immediate />
+          <AnimatedDivider delay={0.14} color="var(--ehs-gold-bright)" />
+          <Reveal variant="fadeUp" immediate delay={0.18}>
+            <p className="aa-hero-subtitle" style={{ marginTop: '14px' }}>
+              To motivate and encourage, the school honours its students by awarding Academic Prizes,
+              Merit Certificates, and Scholar Badges. (The grading for Personal and Social Qualities,
+              Attitudes and Values will be on a five point scale.)
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <main className="aa-main-container">
         <div className="aa-highlights-grid">
-          <div className="aa-card" style={{ animationDelay: '0.05s', marginBottom: 0 }}>
+          <Reveal variant="fadeUp" immediate delay={0.08} className="aa-card" style={{ marginBottom: 0 }}>
             <div className="aa-card-header">
               <div className="aa-card-icon">
                 <Star size={20} />
@@ -76,9 +86,9 @@ export default function AcademicAwards({ onOpenEnquiry }) {
               A1 grade for the last three consecutive years. Scholar’s Badge with five stars will be
               awarded to a student who has scored A1 grade for the last five consecutive years.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="aa-card" style={{ animationDelay: '0.1s', marginBottom: 0 }}>
+          <Reveal variant="fadeUp" immediate delay={0.14} className="aa-card" style={{ marginBottom: 0 }}>
             <div className="aa-card-header">
               <div className="aa-card-icon">
                 <Medal size={20} />
@@ -88,63 +98,63 @@ export default function AcademicAwards({ onOpenEnquiry }) {
             <p>
               A Merit Certificate shall be awarded to students who attain 100% attendance.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         <div className="aa-list-grid">
-          <div className="aa-card" style={{ animationDelay: '0.12s', marginBottom: 0 }}>
+          <Reveal variant="slideLeft" safe className="aa-card" style={{ marginBottom: 0 }}>
             <div className="aa-card-header">
               <div className="aa-card-icon">
                 <Award size={20} />
               </div>
               <h2 className="aa-card-title">Awards for Pre – Nursery</h2>
             </div>
-            <div className="aa-award-list">
+            <StaggerGroup className="aa-award-list" stagger={0.04} safe>
               {preNurseryAwards.map((award, idx) => (
-                <div key={award} className="aa-award-item">
+                <StaggerItem key={award} className="aa-award-item" y={10}>
                   <span className="aa-award-num">{idx + 1}</span>
                   <span>{award}</span>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
-          </div>
+            </StaggerGroup>
+          </Reveal>
 
-          <div className="aa-card" style={{ animationDelay: '0.16s', marginBottom: 0 }}>
+          <Reveal variant="slideRight" safe delay={0.08} className="aa-card" style={{ marginBottom: 0 }}>
             <div className="aa-card-header">
               <div className="aa-card-icon">
                 <Award size={20} />
               </div>
               <h2 className="aa-card-title">Awards for Nursery &amp; Prep</h2>
             </div>
-            <div className="aa-award-list">
+            <StaggerGroup className="aa-award-list" stagger={0.04} safe>
               {nurseryPrepAwards.map((award, idx) => (
-                <div key={award} className="aa-award-item">
+                <StaggerItem key={award} className="aa-award-item" y={10}>
                   <span className="aa-award-num">{idx + 1}</span>
                   <span>{award}</span>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
-          </div>
+            </StaggerGroup>
+          </Reveal>
         </div>
 
-        <div className="aa-card" style={{ animationDelay: '0.2s' }}>
+        <Reveal variant="fadeUp" safe className="aa-card">
           <div className="aa-card-header">
             <div className="aa-card-icon">
               <Trophy size={20} />
             </div>
             <h2 className="aa-card-title">Special Awards</h2>
           </div>
-          <div className="aa-special-grid">
+          <StaggerGroup className="aa-special-grid" stagger={0.04} safe>
             {specialAwards.map((award, idx) => (
-              <div key={award} className="aa-special-item">
+              <StaggerItem key={award} className="aa-special-item" y={10}>
                 <span className="aa-special-num">{idx + 1}.</span>
                 <span>{award}</span>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
-        </div>
+          </StaggerGroup>
+        </Reveal>
 
-        <div className="aa-note-box">
+        <Reveal variant="fadeUp" safe delay={0.08} className="aa-note-box">
           <h3>For the Consideration of Any Academic Award</h3>
           <div className="aa-award-list">
             {eligibilityCriteria.map((item, idx) => (
@@ -157,7 +167,7 @@ export default function AcademicAwards({ onOpenEnquiry }) {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </main>
 
       <Footer onOpenEnquiry={onOpenEnquiry} />

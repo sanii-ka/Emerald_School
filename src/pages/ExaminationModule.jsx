@@ -2,6 +2,14 @@ import { BookOpen, ClipboardCheck, Layers, Award } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  AnimatedDivider,
+  AnimatedCounter,
+} from '../components/MotionPrimitives';
 import './ExaminationModule.css';
 
 export default function ExaminationModule({ onOpenEnquiry }) {
@@ -9,18 +17,21 @@ export default function ExaminationModule({ onOpenEnquiry }) {
     <div className="em-page-wrapper">
       <InnerNavbar onOpenEnquiry={onOpenEnquiry} />
 
-      <section className="em-hero-banner">
+      <section className="em-hero-banner ehs-banner-ambient">
         <div className="em-hero-inner">
-          <h1 className="em-hero-title">Examination Module</h1>
-          <p className="em-hero-subtitle">
-            Structured evaluation pattern, weightage distribution, and assessment framework from Pre-Nursery to Class X.
-          </p>
+          <TextReveal text="Examination Module" as="h1" className="em-hero-title" immediate />
+          <AnimatedDivider delay={0.14} color="var(--ehs-gold-bright)" />
+          <Reveal variant="fadeUp" immediate delay={0.18}>
+            <p className="em-hero-subtitle" style={{ marginTop: '14px' }}>
+              Structured evaluation pattern, weightage distribution, and assessment framework from Pre-Nursery to Class X.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <main className="em-main-container">
         <div className="em-cards-grid">
-          <div className="em-card" style={{ animationDelay: '0.05s' }}>
+          <Reveal variant="fadeUp" immediate delay={0.08} className="em-card">
             <div className="em-card-header">
               <div className="em-card-icon">
                 <BookOpen size={20} />
@@ -30,9 +41,9 @@ export default function ExaminationModule({ onOpenEnquiry }) {
             <p>
               There will be continuous evaluation of the performance of the child throughout the year in the form of assessments.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="em-card" style={{ animationDelay: '0.1s' }}>
+          <Reveal variant="fadeUp" immediate delay={0.14} className="em-card">
             <div className="em-card-header">
               <div className="em-card-icon">
                 <ClipboardCheck size={20} />
@@ -42,9 +53,9 @@ export default function ExaminationModule({ onOpenEnquiry }) {
             <p>
               <strong>A. Formal Examination:</strong> There shall be two Evaluation Tests beside regular class tests.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="em-card full-width" style={{ animationDelay: '0.15s' }}>
+          <Reveal variant="fadeUp" safe delay={0.08} className="em-card full-width">
             <div className="em-card-header">
               <div className="em-card-icon">
                 <Layers size={20} />
@@ -71,26 +82,32 @@ export default function ExaminationModule({ onOpenEnquiry }) {
             </ol>
 
             <div className="em-sub-heading">Weightage Shall Be As Follows</div>
-            <div className="em-weightage-grid">
-              <div className="em-weight-box">
-                <div className="em-weight-val">10%</div>
+            <StaggerGroup className="em-weightage-grid" stagger={0.1} safe>
+              <StaggerItem className="em-weight-box">
+                <div className="em-weight-val">
+                  <AnimatedCounter to={10} suffix="%" />
+                </div>
                 <div className="em-weight-label">Average of PT in both HYE &amp; AE</div>
-              </div>
-              <div className="em-weight-box">
-                <div className="em-weight-val">5 Marks</div>
+              </StaggerItem>
+              <StaggerItem className="em-weight-box">
+                <div className="em-weight-val">
+                  <AnimatedCounter to={5} suffix=" Marks" />
+                </div>
                 <div className="em-weight-label">Subject Enrichment Activities (SEA)</div>
-              </div>
-              <div className="em-weight-box">
-                <div className="em-weight-val">5 Marks</div>
+              </StaggerItem>
+              <StaggerItem className="em-weight-box">
+                <div className="em-weight-val">
+                  <AnimatedCounter to={5} suffix=" Marks" />
+                </div>
                 <div className="em-weight-label">Quality of written work, submission &amp; copy upkeep (NB)</div>
-              </div>
-            </div>
+              </StaggerItem>
+            </StaggerGroup>
             <p style={{ marginTop: '12px', fontSize: '13.5px', color: 'var(--ehs-muted, #5a6864)' }}>
               These marks are also a part of the internal assessment marks.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="em-card full-width" style={{ animationDelay: '0.2s' }}>
+          <Reveal variant="fadeUp" safe delay={0.1} className="em-card full-width">
             <div className="em-card-header">
               <div className="em-card-icon">
                 <Award size={20} />
@@ -99,7 +116,7 @@ export default function ExaminationModule({ onOpenEnquiry }) {
             </div>
 
             <div className="em-assessment-table-wrap">
-              <table className="em-table">
+              <table className="em-table ehs-table-animated">
                 <thead>
                   <tr>
                     <th>Classes</th>
@@ -133,7 +150,7 @@ export default function ExaminationModule({ onOpenEnquiry }) {
               </Link>
               .
             </div>
-          </div>
+          </Reveal>
         </div>
       </main>
 

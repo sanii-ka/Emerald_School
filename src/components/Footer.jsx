@@ -1,24 +1,30 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Reveal, StaggerGroup, StaggerItem } from './MotionPrimitives';
 import './Footer.css';
 
 export default function Footer({ onOpenEnquiry }) {
   return (
-    <footer className="site-footer">
-      <div className="footer-main-grid">
+    <footer id="footer" className="site-footer">
+      <StaggerGroup className="footer-main-grid" stagger={0.1} delay={0.05} safe>
         {/* Column 1: Logo */}
-        <div className="footer-logo-col">
-          <div className="footer-logo-box">
+        <StaggerItem className="footer-logo-col">
+          <motion.div
+            className="footer-logo-box"
+            whileHover={{ y: -4, boxShadow: '0 16px 34px rgba(0, 0, 0, 0.2)' }}
+            transition={{ duration: 0.3 }}
+          >
             <div className="footer-logo-emblem">E</div>
             <div className="footer-logo-text">
               <span className="footer-logo-title">EMERALD</span>
               <span className="footer-logo-subtitle">Heights School</span>
               <span className="footer-logo-tagline">Together we build better tomorrow</span>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </StaggerItem>
 
         {/* Column 2: Address, Affiliation & Contact */}
-        <div className="footer-info-col">
+        <StaggerItem className="footer-info-col">
           <h3>Emerald Heights School, Akola</h3>
           <p>Geeta Nagar, By-Pass, Akoli (KH), Akola</p>
           <p>
@@ -34,20 +40,38 @@ export default function Footer({ onOpenEnquiry }) {
           <p>
             <strong>Email:</strong> infoemeraldakola@rocketmail.com, contact@emeraldakola.com
           </p>
-        </div>
+        </StaggerItem>
 
         {/* Column 3: Social Icons & Quick Links */}
-        <div className="footer-links-col">
+        <StaggerItem className="footer-links-col">
           <div className="footer-social-row">
-            <a href="#facebook" aria-label="Facebook" className="footer-social-btn">
+            <motion.a
+              href="#facebook"
+              aria-label="Facebook"
+              className="footer-social-btn"
+              whileHover={{ y: -3, scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+            >
               f
-            </a>
-            <a href="#x" aria-label="X" className="footer-social-btn">
+            </motion.a>
+            <motion.a
+              href="#x"
+              aria-label="X"
+              className="footer-social-btn"
+              whileHover={{ y: -3, scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+            >
               𝕏
-            </a>
-            <a href="#youtube" aria-label="YouTube" className="footer-social-btn">
+            </motion.a>
+            <motion.a
+              href="#youtube"
+              aria-label="YouTube"
+              className="footer-social-btn"
+              whileHover={{ y: -3, scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+            >
               ▶
-            </a>
+            </motion.a>
           </div>
 
           <ul className="footer-links-list">
@@ -80,13 +104,13 @@ export default function Footer({ onOpenEnquiry }) {
               <Link to="/pre-primary">PRE-PRIMARY SCHOOL</Link>
             </li>
           </ul>
-        </div>
-      </div>
+        </StaggerItem>
+      </StaggerGroup>
 
-      <div className="footer-bottom-bar">
+      <Reveal variant="fade" delay={0.1} safe className="footer-bottom-bar">
         <p>© 2019-2026 Emerald Heights School : All rights reserved</p>
         <p>Powered by ORA Technoserve Software Pvt. Ltd.</p>
-      </div>
+      </Reveal>
     </footer>
   );
 }

@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Blocks,
@@ -12,6 +13,8 @@ import {
 } from 'lucide-react';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import { Reveal, TextReveal, AnimatedDivider } from '../components/MotionPrimitives';
+import { EASE_LUXURY } from '../utils/motionConstants';
 import './PrePrimary.css';
 
 const filterTabs = [
@@ -125,6 +128,19 @@ export default function PrePrimary({ onOpenEnquiry }) {
   const [activeTab, setActiveTab] = useState('All');
   const [activeGallery, setActiveGallery] = useState(null);
   const [photoIndex, setPhotoIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!activeGallery) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveGallery(null);
+        setPhotoIndex(0);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeGallery]);
 
   const filteredActivities =
     activeTab === 'All'
@@ -155,137 +171,203 @@ export default function PrePrimary({ onOpenEnquiry }) {
     <div className="preprimary-page-wrapper">
       <InnerNavbar onOpenEnquiry={onOpenEnquiry} />
 
-      <section
-        className="pp-hero-section"
-        style={{
-          backgroundImage:
-            'url(https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80)',
-        }}
-      >
+      <section className="pp-hero-section">
+        <motion.div
+          className="pp-hero-bg-layer"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'url(https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=80)',
+          }}
+          initial={shouldReduceMotion ? false : { scale: 1.07 }}
+          animate={{ scale: 1.01 }}
+          transition={{ duration: 1.4, ease: EASE_LUXURY }}
+        />
         <div className="pp-hero-overlay" />
         <div className="pp-hero-inner">
-          <span className="pp-hero-label">Early Years Wing</span>
-          <h1 className="pp-hero-title">Pre-Primary School</h1>
-          <p className="pp-hero-subtitle">
-            Bright, imaginative classrooms where young learners discover the joy of learning
-            through Montessori exploration, celebrations, and guided experiences.
-          </p>
-          <Link to="/online-admission-enquiry" className="pp-hero-cta">
-            <span>Enquire for Pre-Primary</span>
-            <ArrowRight size={16} />
-          </Link>
+          <Reveal variant="fadeUp" immediate>
+            <span className="pp-hero-label">Early Years Wing</span>
+          </Reveal>
+          <TextReveal
+            text="Pre-Primary School"
+            as="h1"
+            className="pp-hero-title"
+            immediate
+            delay={0.05}
+          />
+          <Reveal variant="fadeUp" immediate delay={0.14}>
+            <p className="pp-hero-subtitle">
+              Bright, imaginative classrooms where young learners discover the joy of learning
+              through Montessori exploration, celebrations, and guided experiences.
+            </p>
+          </Reveal>
+          <Reveal variant="fadeUp" immediate delay={0.22}>
+            <Link
+              to="/online-admission-enquiry"
+              className="pp-hero-cta ehs-sheen-btn ehs-arrow-hover"
+            >
+              <span>Enquire for Pre-Primary</span>
+              <ArrowRight size={16} className="ehs-arrow-icon" />
+            </Link>
+          </Reveal>
         </div>
       </section>
 
       <main className="pp-main-container">
         <div className="pp-section-header">
-          <h2>Beyond the Classroom</h2>
-          <p>Click on any activity card below to open the gallery slider.</p>
+          <TextReveal text="Beyond the Classroom" as="h2" />
+          <Reveal variant="fadeUp" delay={0.1}>
+            <p>Click on any activity card below to open the gallery slider.</p>
+          </Reveal>
+          <AnimatedDivider delay={0.18} />
         </div>
 
-        <div className="pp-filter-tabs">
-          {filterTabs.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              className={`pp-filter-btn ${activeTab === tab ? 'active' : ''}`}
-              onClick={() => setActiveTab(tab)}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        <div className="pp-activities-grid">
-          {filteredActivities.map((item, idx) => {
-            const IconComp = item.icon;
+        <Reveal variant="fadeUp" delay={0.1} className="pp-filter-tabs">
+          {filterTabs.map((tab) => {
+            const isActive = activeTab === tab;
             return (
-              <article
-                key={item.id}
-                className="pp-activity-card"
-                style={{ animationDelay: `${idx * 0.08}s` }}
-                onClick={() => openGallery(item)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') openGallery(item);
-                }}
+              <button
+                key={tab}
+                type="button"
+                className={`pp-filter-btn ${isActive ? 'active' : ''}`}
+                onClick={() => setActiveTab(tab)}
               >
-                <div className="pp-activity-img-wrap">
-                  <img src={item.image} alt={item.title} />
-                  <span className="pp-activity-badge">
-                    <IconComp size={14} /> {item.category}
-                  </span>
-                </div>
-                <div className="pp-activity-body">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </article>
+                {isActive && (
+                  <motion.span
+                    layoutId="ppFilterPill"
+                    className="pp-filter-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                  />
+                )}
+                <span className="pp-filter-label">{tab}</span>
+              </button>
             );
           })}
-        </div>
+        </Reveal>
+
+        <motion.div layout className="pp-activities-grid">
+          <AnimatePresence mode="popLayout">
+            {filteredActivities.map((item, idx) => {
+              const IconComp = item.icon;
+              return (
+                <motion.article
+                  key={item.id}
+                  layout
+                  className="pp-activity-card"
+                  initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE_LUXURY }}
+                  onClick={() => openGallery(item)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openGallery(item);
+                    }
+                  }}
+                >
+                  <div className="pp-activity-img-wrap">
+                    <img src={item.image} alt={item.title} />
+                    <span className="pp-activity-badge">
+                      <IconComp size={14} /> {item.category}
+                    </span>
+                  </div>
+                  <div className="pp-activity-body">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </main>
 
       <Footer onOpenEnquiry={onOpenEnquiry} />
 
-      {activeGallery && (
-        <div className="pp-lightbox-backdrop" onClick={closeGallery}>
-          <div className="pp-lightbox-window" onClick={(e) => e.stopPropagation()}>
-            <div className="pp-lightbox-header">
-              <h3>{activeGallery.title}</h3>
-              <button
-                type="button"
-                className="pp-lightbox-close"
-                onClick={closeGallery}
-                aria-label="Close gallery"
-              >
-                <X size={22} />
-              </button>
-            </div>
-
-            <div className="pp-lightbox-stage">
-              <img
-                key={photoIndex}
-                src={activeGallery.photos[photoIndex].src}
-                alt={activeGallery.photos[photoIndex].caption}
-              />
-
-              <button
-                type="button"
-                className="pp-lightbox-arrow prev"
-                onClick={prevPhoto}
-                aria-label="Previous photo"
-              >
-                <ChevronLeft size={22} />
-              </button>
-              <button
-                type="button"
-                className="pp-lightbox-arrow next"
-                onClick={nextPhoto}
-                aria-label="Next photo"
-              >
-                <ChevronRight size={22} />
-              </button>
-            </div>
-
-            <div className="pp-lightbox-footer">
-              <span>{activeGallery.photos[photoIndex].caption}</span>
-              <div className="pp-lightbox-dots">
-                {activeGallery.photos.map((_, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={`pp-lightbox-dot ${idx === photoIndex ? 'active' : ''}`}
-                    onClick={() => setPhotoIndex(idx)}
-                    aria-label={`View photo ${idx + 1}`}
-                  />
-                ))}
+      <AnimatePresence>
+        {activeGallery && (
+          <motion.div
+            className="pp-lightbox-backdrop"
+            onClick={closeGallery}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24 }}
+          >
+            <motion.div
+              className="pp-lightbox-window"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.94, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.3, ease: EASE_LUXURY }}
+            >
+              <div className="pp-lightbox-header">
+                <h3>{activeGallery.title}</h3>
+                <motion.button
+                  type="button"
+                  className="pp-lightbox-close"
+                  onClick={closeGallery}
+                  aria-label="Close gallery"
+                  whileHover={{ rotate: 90 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <X size={22} />
+                </motion.button>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+
+              <div className="pp-lightbox-stage">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={photoIndex}
+                    src={activeGallery.photos[photoIndex].src}
+                    alt={activeGallery.photos[photoIndex].caption}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.34, ease: EASE_LUXURY }}
+                  />
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  className="pp-lightbox-arrow prev"
+                  onClick={prevPhoto}
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  type="button"
+                  className="pp-lightbox-arrow next"
+                  onClick={nextPhoto}
+                  aria-label="Next photo"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </div>
+
+              <div className="pp-lightbox-footer">
+                <span>{activeGallery.photos[photoIndex].caption}</span>
+                <div className="pp-lightbox-dots">
+                  {activeGallery.photos.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className={`pp-lightbox-dot ${idx === photoIndex ? 'active' : ''}`}
+                      onClick={() => setPhotoIndex(idx)}
+                      aria-label={`View photo ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

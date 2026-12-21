@@ -1,6 +1,13 @@
 import { Award, BookOpen, Calendar, CheckCircle2, FileText } from 'lucide-react';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  AnimatedDivider,
+} from '../components/MotionPrimitives';
 import './CompetitionInfo.css';
 
 const olympiadHighlights = [
@@ -32,19 +39,22 @@ export default function CompetitionInfo({ onOpenEnquiry }) {
     <div className="ci-page-wrapper">
       <InnerNavbar onOpenEnquiry={onOpenEnquiry} />
 
-      <section className="ci-hero-banner">
+      <section className="ci-hero-banner ehs-banner-ambient">
         <div className="ci-hero-inner">
-          <h1 className="ci-hero-title">Competition Info</h1>
-          <p className="ci-hero-subtitle">
-            Details on Olympiad examinations and the National Talent Search Examination (NTSE) for
-            students aiming to build analytical, reasoning, and problem-solving skills.
-          </p>
+          <TextReveal text="Competition Info" as="h1" className="ci-hero-title" immediate />
+          <AnimatedDivider delay={0.14} color="var(--ehs-gold-bright)" />
+          <Reveal variant="fadeUp" immediate delay={0.18}>
+            <p className="ci-hero-subtitle" style={{ marginTop: '14px' }}>
+              Details on Olympiad examinations and the National Talent Search Examination (NTSE) for
+              students aiming to build analytical, reasoning, and problem-solving skills.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <main className="ci-main-container">
         <div className="ci-cards-stack">
-          <section className="ci-card" style={{ animationDelay: '0.05s' }}>
+          <Reveal variant="fadeUp" immediate delay={0.08} safe as="section" className="ci-card">
             <div className="ci-card-header">
               <div className="ci-card-icon">
                 <Award size={22} />
@@ -61,17 +71,17 @@ export default function CompetitionInfo({ onOpenEnquiry }) {
               that area.
             </p>
 
-            <div className="ci-highlights-grid">
+            <StaggerGroup className="ci-highlights-grid" stagger={0.08} immediate>
               {olympiadHighlights.map((item) => (
-                <div key={item.title} className="ci-highlight-box">
+                <StaggerItem key={item.title} className="ci-highlight-box">
                   <h4>{item.title}</h4>
                   <p>{item.description}</p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
-          </section>
+            </StaggerGroup>
+          </Reveal>
 
-          <section className="ci-card" style={{ animationDelay: '0.12s' }}>
+          <Reveal variant="fadeUp" safe delay={0.08} as="section" className="ci-card">
             <div className="ci-card-header">
               <div className="ci-card-icon">
                 <BookOpen size={22} />
@@ -88,9 +98,9 @@ export default function CompetitionInfo({ onOpenEnquiry }) {
               <strong>Stage 2 (National level)</strong>.
             </p>
 
-            <div className="ci-info-list">
+            <StaggerGroup className="ci-info-list" stagger={0.07} safe>
               {ntseDetails.map((detail, idx) => (
-                <div key={idx} className="ci-info-item">
+                <StaggerItem key={idx} className="ci-info-item" y={10}>
                   {idx === 0 ? (
                     <Calendar size={18} />
                   ) : idx === 1 ? (
@@ -99,21 +109,21 @@ export default function CompetitionInfo({ onOpenEnquiry }) {
                     <CheckCircle2 size={18} />
                   )}
                   <span>{detail}</span>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
 
-            <div className="ci-parts-grid">
-              <div className="ci-part-card">
+            <StaggerGroup className="ci-parts-grid" stagger={0.09} safe>
+              <StaggerItem className="ci-part-card">
                 <h4>Mental Ability Test (MAT)</h4>
                 <p>Evaluates logical reasoning, analytical thinking, and pattern recognition skills.</p>
-              </div>
-              <div className="ci-part-card">
+              </StaggerItem>
+              <StaggerItem className="ci-part-card">
                 <h4>Scholastic Aptitude Test (SAT)</h4>
                 <p>Covers core academic subjects including Science, Mathematics, and Social Science.</p>
-              </div>
-            </div>
-          </section>
+              </StaggerItem>
+            </StaggerGroup>
+          </Reveal>
         </div>
       </main>
 

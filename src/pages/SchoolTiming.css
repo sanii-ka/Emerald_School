@@ -16,7 +16,6 @@
 .st-hero-inner {
   max-width: 780px;
   margin: 0 auto;
-  animation: stFadeUp 0.6s ease-out both;
 }
 
 .st-hero-title {
@@ -53,8 +52,7 @@
   border: 1px solid var(--ehs-border, #e3ded5);
   box-shadow: 0 4px 18px rgba(30, 41, 38, 0.05);
   padding: 26px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  animation: stFadeUp 0.5s ease-out both;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
 .st-card:hover {
@@ -118,7 +116,6 @@
   border: 1px solid var(--ehs-border, #e3ded5);
   box-shadow: 0 4px 18px rgba(30, 41, 38, 0.05);
   padding: 30px;
-  animation: stFadeUp 0.55s ease-out 0.1s both;
 }
 
 .st-note-box {

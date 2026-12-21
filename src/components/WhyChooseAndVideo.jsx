@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Bot, BookOpen, Trophy, Calculator } from 'lucide-react';
+import { Bot, BookOpen, Trophy, Calculator, ArrowRight } from 'lucide-react';
 import { whyChooseFeatures } from '../data/siteData';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  ImageReveal,
+  AnimatedDivider,
+} from './MotionPrimitives';
 import './WhyChooseAndVideo.css';
 
 const iconMap = {
@@ -10,26 +18,45 @@ const iconMap = {
   abacus: Calculator,
 };
 
+function resolveIcon(feat) {
+  if (feat.iconType && iconMap[feat.iconType]) return iconMap[feat.iconType];
+  const lower = (feat.title || '').toLowerCase();
+  if (lower.includes('remedial')) return BookOpen;
+  if (lower.includes('sport')) return Trophy;
+  if (lower.includes('abacus')) return Calculator;
+  return Bot;
+}
+
 export default function WhyChooseAndVideo() {
   return (
     <>
       <section id="why-choose" className="why-choose-section">
         <div className="container">
           <div className="why-header">
-            <span className="section-eyebrow">Holistic Excellence</span>
-            <h2 className="why-title">Why Choose Us</h2>
-            <p className="why-subtitle">WE BUILD BETTER TOMORROW</p>
+            <Reveal variant="fadeUp">
+              <span className="section-eyebrow">Holistic Excellence</span>
+            </Reveal>
+            <TextReveal text="Why Choose Us" as="h2" className="why-title" delay={0.05} />
+            <Reveal variant="fadeUp" delay={0.14}>
+              <p className="why-subtitle">WE BUILD BETTER TOMORROW</p>
+            </Reveal>
+            <AnimatedDivider delay={0.22} />
           </div>
 
-          <div className="why-grid">
+          <StaggerGroup className="why-grid" stagger={0.1} delay={0.06} safe>
             {whyChooseFeatures.map((feat) => {
-              const IconComponent = iconMap[feat.iconType] || Bot;
+              const IconComponent = resolveIcon(feat);
+              const bgImage = feat.bgImage || feat.image;
+
               return (
-                <div
-                  key={feat.title}
-                  className="feature-card"
-                  style={{ backgroundImage: `url(${feat.bgImage})` }}
-                >
+                <StaggerItem key={feat.title} className="feature-card" spatial>
+                  {bgImage && (
+                    <div
+                      className="feature-card-bg"
+                      style={{ backgroundImage: `url(${bgImage})` }}
+                      aria-hidden="true"
+                    />
+                  )}
                   <div
                     className={`feature-card-overlay ${
                       feat.theme === 'green' ? 'green-tint' : 'slate-tint'
@@ -43,31 +70,39 @@ export default function WhyChooseAndVideo() {
                       <h3>{feat.title}</h3>
                       <p>{feat.description}</p>
                     </div>
-                    <Link to="/infrastructure" className="feature-read-more">
-                      Read More
+                    <Link
+                      to="/infrastructure"
+                      className="feature-read-more ehs-sheen-btn ehs-arrow-hover"
+                    >
+                      <span>Read More</span>
+                      <ArrowRight size={14} className="ehs-arrow-icon" />
                     </Link>
                   </div>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
       <section className="video-showcase-section">
         <div className="container">
           <div className="video-header">
-            <span className="section-eyebrow">Campus Highlights</span>
-            <h2>School Bulletin &amp; Activities</h2>
+            <Reveal variant="fadeUp">
+              <span className="section-eyebrow">Campus Highlights</span>
+            </Reveal>
+            <TextReveal text="School Bulletin & Activities" as="h2" delay={0.06} />
+            <AnimatedDivider delay={0.18} />
           </div>
-          <div className="video-frame-wrapper">
+
+          <ImageReveal direction="center" delay={0.12} className="video-frame-wrapper">
             <iframe
               src="https://www.youtube.com/embed/6a8Q55t297o"
               title="Emerald Heights School Akola Bulletin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
-          </div>
+          </ImageReveal>
         </div>
       </section>
     </>

@@ -1,11 +1,16 @@
 .welcome-section {
   padding: 84px 0 92px 0;
-  background-color: var(--ehs-cream);
+  background: linear-gradient(
+    180deg,
+    rgba(250, 247, 242, 0) 0,
+    rgba(250, 247, 242, 0.84) 72px,
+    rgba(250, 247, 242, 0.88) 100%
+  );
 }
 
 .welcome-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 
 .welcome-title {
@@ -32,6 +37,12 @@
   box-shadow: var(--shadow-sm);
   max-width: 1120px;
   margin: 0 auto 56px auto;
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.welcome-card-body:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(45, 106, 91, 0.28);
 }
 
 .welcome-paragraph {
@@ -47,9 +58,12 @@
   gap: 28px;
   max-width: 1120px;
   margin: 0 auto;
+  perspective: 1400px;
 }
 
 .vma-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--ehs-white);
   border: 1px solid var(--ehs-border);
   border-radius: var(--radius-lg);
@@ -59,13 +73,34 @@
   flex-direction: column;
   align-items: center;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.vma-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ehs-green), var(--ehs-gold));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vma-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   box-shadow: var(--shadow-md);
   border-color: var(--ehs-green-light);
+}
+
+.vma-card:hover::before {
+  transform: scaleX(1);
 }
 
 .vma-circle {
@@ -78,11 +113,14 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
-  transition: background-color 0.25s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .vma-card:hover .vma-circle {
   background-color: var(--ehs-gold-soft);
+  transform: translateY(-3px) scale(1.06);
 }
 
 .vma-badge-label {

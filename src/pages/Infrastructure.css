@@ -10,10 +10,24 @@
   padding: 0 24px;
 }
 
+.infra-page-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.infra-page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 700;
+  color: var(--ehs-green-dark);
+  line-height: 1.2;
+}
+
 .infra-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
+  perspective: 1400px;
 }
 
 .infra-card {
@@ -26,6 +40,7 @@
   flex-direction: column;
   align-items: center;
   cursor: pointer;
+  transform-style: preserve-3d;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -36,6 +51,7 @@
 }
 
 .infra-img-box {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-sm);
@@ -48,11 +64,61 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .infra-card:hover .infra-img-box img {
-  transform: scale(1.05);
+  transform: scale(1.07);
+}
+
+.infra-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(24, 62, 52, 0.45), transparent 60%);
+  opacity: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 10px;
+  transition: opacity 0.3s ease;
+}
+
+.infra-card:hover .infra-img-overlay {
+  opacity: 1;
+}
+
+.infra-zoom-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ehs-green-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transform: scale(0.85);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.infra-card:hover .infra-zoom-badge {
+  transform: scale(1);
+}
+
+.infra-lightbox-close {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .infra-caption {

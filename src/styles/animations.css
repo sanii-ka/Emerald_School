@@ -1,0 +1,224 @@
+/* =========================================================
+   Global Premium Motion & Micro-interaction Utilities
+   Emerald Heights School, Akola
+   ========================================================= */
+
+.ehs-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ehs-green) 0%, var(--ehs-gold-bright) 50%, var(--ehs-gold) 100%);
+  transform-origin: 0%;
+  z-index: 9998;
+  pointer-events: none;
+  box-shadow: 0 1px 8px rgba(217, 119, 87, 0.35);
+}
+
+.ehs-page-transition {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ehs-site-dot-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ehs-page-transition [class$="-main-content"],
+.ehs-page-transition [class$="-page-wrapper"],
+.ehs-page-transition main[class] {
+  background-color: rgba(250, 247, 242, 0.82) !important;
+  background-image: none !important;
+}
+
+.ehs-page-transition [class$="-hero-banner"] {
+  background: rgba(38, 92, 79, 0.84) !important;
+}
+
+.dot-grid-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, rgba(138, 155, 145, 0.34) 1.5px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+.ehs-route-loading {
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ehs-green-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ehs-route-loading span {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(45, 106, 91, 0.2);
+  border-top-color: var(--ehs-gold);
+  border-radius: 50%;
+  animation: ehsRouteSpin 0.8s linear infinite;
+}
+
+@keyframes ehsRouteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Word-by-word masked reveal */
+.ehs-text-reveal {
+  display: block;
+}
+
+.ehs-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.ehs-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Image clip mask */
+.ehs-image-reveal {
+  overflow: hidden;
+  will-change: clip-path, transform, opacity;
+}
+
+/* Subtle luxury button sheen */
+.ehs-sheen-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ehs-sheen-btn::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -120%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ehs-sheen-btn:hover::after {
+  left: 150%;
+}
+
+/* Hero Banner Ambient Subtle Glow for Inner Pages */
+.ehs-banner-ambient {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ehs-banner-ambient::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background: radial-gradient(
+    circle at 25% 30%,
+    rgba(229, 138, 107, 0.16) 0%,
+    transparent 45%
+  ),
+  radial-gradient(
+    circle at 78% 70%,
+    rgba(67, 138, 120, 0.22) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  animation: ehsAmbientDrift 16s ease-in-out infinite alternate;
+}
+
+.ehs-banner-ambient > * {
+  position: relative;
+  z-index: 2;
+}
+
+.ehs-banner-ambient::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  transform: translateZ(12px);
+}
+
+.ehs-image-reveal {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+@keyframes ehsAmbientDrift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+  }
+}
+
+/* Subtle interactive link arrow */
+.ehs-arrow-hover svg,
+.ehs-arrow-hover .ehs-arrow-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ehs-arrow-hover:hover svg,
+.ehs-arrow-hover:hover .ehs-arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Table row gentle highlight */
+.ehs-table-animated tbody tr {
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.ehs-table-animated tbody tr:hover {
+  background-color: rgba(234, 242, 239, 0.55);
+}
+
+/* Respect Reduced Motion across all CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ehs-banner-ambient::before {
+    animation: none !important;
+  }
+}

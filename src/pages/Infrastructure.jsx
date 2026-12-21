@@ -1,6 +1,16 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { X, Expand } from 'lucide-react';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  AnimatedDivider,
+} from '../components/MotionPrimitives';
+import { EASE_LUXURY } from '../utils/motionConstants';
 import './Infrastructure.css';
 
 const infrastructureItems = [
@@ -111,6 +121,15 @@ const infrastructureItems = [
 export default function Infrastructure({ onOpenEnquiry }) {
   const [selectedItem, setSelectedItem] = useState(null);
 
+  useEffect(() => {
+    if (!selectedItem) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedItem]);
+
   return (
     <>
       <InnerNavbar
@@ -121,12 +140,35 @@ export default function Infrastructure({ onOpenEnquiry }) {
 
       <main className="infra-main-content">
         <div className="infra-container">
-          <div className="infra-grid">
+          <div className="infra-page-header">
+            <Reveal variant="fadeUp" immediate>
+              <span className="section-eyebrow">Campus Facilities</span>
+            </Reveal>
+            <TextReveal
+              text="School Infrastructure"
+              as="h1"
+              className="infra-page-title"
+              immediate
+              delay={0.05}
+            />
+            <AnimatedDivider delay={0.18} />
+          </div>
+
+          <StaggerGroup className="infra-grid" stagger={0.055} delay={0.05} safe>
             {infrastructureItems.map((item, index) => (
-              <div
+              <StaggerItem
                 key={`${item.title}-${index}`}
                 className="infra-card"
+                spatial
                 onClick={() => setSelectedItem(item)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedItem(item);
+                  }
+                }}
               >
                 <div className="infra-img-box">
                   <img
@@ -137,27 +179,64 @@ export default function Infrastructure({ onOpenEnquiry }) {
                       e.currentTarget.src = item.fallback;
                     }}
                   />
+                  <div className="infra-img-overlay" aria-hidden="true">
+                    <span className="infra-zoom-badge">
+                      <Expand size={15} />
+                    </span>
+                  </div>
                 </div>
                 <p className="infra-caption">{item.title}</p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </main>
 
-      {selectedItem && (
-        <div className="infra-lightbox" onClick={() => setSelectedItem(null)}>
-          <img
-            src={selectedItem.image}
-            alt={selectedItem.title}
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = selectedItem.fallback;
-            }}
-          />
-          <p className="infra-lightbox-title">{selectedItem.title}</p>
-        </div>
-      )}
+      <AnimatePresence>
+        {selectedItem && (
+          <motion.div
+            className="infra-lightbox"
+            onClick={() => setSelectedItem(null)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <motion.button
+              type="button"
+              className="infra-lightbox-close"
+              onClick={() => setSelectedItem(null)}
+              aria-label="Close image preview"
+              whileHover={{ rotate: 90, scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
+            >
+              <X size={20} />
+            </motion.button>
+            <motion.img
+              src={selectedItem.image}
+              alt={selectedItem.title}
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 8 }}
+              transition={{ duration: 0.3, ease: EASE_LUXURY }}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = selectedItem.fallback;
+              }}
+            />
+            <motion.p
+              className="infra-lightbox-title"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.28, delay: 0.08 }}
+            >
+              {selectedItem.title}
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <Footer onOpenEnquiry={onOpenEnquiry} />
     </>

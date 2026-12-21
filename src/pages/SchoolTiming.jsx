@@ -1,6 +1,13 @@
 import { Clock, Users } from 'lucide-react';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  AnimatedDivider,
+} from '../components/MotionPrimitives';
 import './SchoolTiming.css';
 
 const timingGroups = [
@@ -38,23 +45,22 @@ export default function SchoolTiming({ onOpenEnquiry }) {
     <div className="st-page-wrapper">
       <InnerNavbar onOpenEnquiry={onOpenEnquiry} />
 
-      <section className="st-hero-banner">
+      <section className="st-hero-banner ehs-banner-ambient">
         <div className="st-hero-inner">
-          <h1 className="st-hero-title">School Timing</h1>
-          <p className="st-hero-subtitle">
-            Daily class schedules and Parents Teacher Meeting (PTM) timings for all sections.
-          </p>
+          <TextReveal text="School Timing" as="h1" className="st-hero-title" immediate />
+          <AnimatedDivider delay={0.14} color="var(--ehs-gold-bright)" />
+          <Reveal variant="fadeUp" immediate delay={0.18}>
+            <p className="st-hero-subtitle" style={{ marginTop: '14px' }}>
+              Daily class schedules and Parents Teacher Meeting (PTM) timings for all sections.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <main className="st-main-container">
-        <div className="st-cards-grid">
-          {timingGroups.map((group, idx) => (
-            <div
-              key={group.title}
-              className="st-card"
-              style={{ animationDelay: `${idx * 0.08}s` }}
-            >
+        <StaggerGroup className="st-cards-grid" stagger={0.09} delay={0.08} immediate>
+          {timingGroups.map((group) => (
+            <StaggerItem key={group.title} className="st-card">
               <div className="st-card-header">
                 <div className="st-card-icon">
                   <Clock size={20} />
@@ -62,7 +68,7 @@ export default function SchoolTiming({ onOpenEnquiry }) {
                 <h2 className="st-card-title">{group.title}</h2>
               </div>
 
-              <table className="st-table">
+              <table className="st-table ehs-table-animated">
                 <thead>
                   <tr>
                     <th>Days</th>
@@ -78,11 +84,11 @@ export default function SchoolTiming({ onOpenEnquiry }) {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
 
-        <div className="st-ptm-card">
+        <Reveal variant="fadeUp" safe delay={0.1} className="st-ptm-card">
           <div className="st-card-header">
             <div className="st-card-icon">
               <Users size={20} />
@@ -90,7 +96,7 @@ export default function SchoolTiming({ onOpenEnquiry }) {
             <h2 className="st-card-title">Parents Teacher Meeting</h2>
           </div>
 
-          <table className="st-table">
+          <table className="st-table ehs-table-animated">
             <thead>
               <tr>
                 <th>Standard</th>
@@ -112,7 +118,7 @@ export default function SchoolTiming({ onOpenEnquiry }) {
             Monday to Friday at 3:00 PM to 4:00 PM. Parents cannot interact with teaching staff
             during the school hours; in case of emergency they have to take prior permission.
           </div>
-        </div>
+        </Reveal>
       </main>
 
       <Footer onOpenEnquiry={onOpenEnquiry} />

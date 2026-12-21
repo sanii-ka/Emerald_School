@@ -16,7 +16,6 @@
 .aa-hero-inner {
   max-width: 780px;
   margin: 0 auto;
-  animation: aaFadeUp 0.6s ease-out both;
 }
 
 .aa-hero-title {
@@ -54,8 +53,7 @@
   box-shadow: 0 4px 18px rgba(30, 41, 38, 0.05);
   padding: 28px;
   margin-bottom: 28px;
-  animation: aaFadeUp 0.5s ease-out both;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
 
 .aa-card:hover {
@@ -176,7 +174,6 @@
   border-radius: 16px;
   padding: 26px 28px;
   box-shadow: 0 4px 18px rgba(30, 41, 38, 0.05);
-  animation: aaFadeUp 0.55s ease-out 0.15s both;
 }
 
 .aa-note-box h3 {

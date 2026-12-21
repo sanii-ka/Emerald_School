@@ -17,6 +17,20 @@
   padding: 40px 44px;
   box-shadow: var(--shadow-sm);
   margin-bottom: 36px;
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-story-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.about-page-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 700;
+  color: var(--ehs-green-dark);
+  margin-top: 2px;
+  line-height: 1.25;
 }
 
 .about-story-card p {

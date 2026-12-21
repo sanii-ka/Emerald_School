@@ -1,5 +1,6 @@
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import { Reveal, ImageReveal, TextReveal, AnimatedDivider } from '../components/MotionPrimitives';
 import './LeadershipMessages.css';
 
 const leaders = [
@@ -46,20 +47,48 @@ export default function LeadershipMessages({ onOpenEnquiry }) {
 
       <main className="messages-main-content">
         <div className="messages-container">
-          {leaders.map((leader) => (
-            <article key={leader.heading} className="leader-block">
+          <div className="messages-page-intro">
+            <Reveal variant="fadeUp" immediate>
+              <span className="section-eyebrow">Guiding Visionaries</span>
+            </Reveal>
+            <TextReveal
+              text="Leadership Messages"
+              as="h1"
+              className="messages-page-title"
+              immediate
+              delay={0.05}
+            />
+            <AnimatedDivider delay={0.18} />
+          </div>
+
+          {leaders.map((leader, idx) => (
+            <Reveal
+              key={leader.heading}
+              variant={idx % 2 === 0 ? 'slideLeft' : 'slideRight'}
+              delay={idx === 0 ? 0.1 : 0.05}
+              immediate={idx === 0}
+              safe
+              as="article"
+              className="leader-block"
+            >
               <p className="leader-block-title">{leader.heading}</p>
 
               <div className="leader-message-body">
-                <img
-                  src={leader.image}
-                  alt={leader.alt}
-                  className="leader-portrait-img"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = leader.fallback;
-                  }}
-                />
+                <ImageReveal
+                  immediate={idx === 0}
+                  delay={0.12}
+                  className="leader-portrait-wrap"
+                >
+                  <img
+                    src={leader.image}
+                    alt={leader.alt}
+                    className="leader-portrait-img"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = leader.fallback;
+                    }}
+                  />
+                </ImageReveal>
                 <span className="leader-salutation">{leader.salutation}</span>
                 {leader.message}
               </div>
@@ -68,7 +97,7 @@ export default function LeadershipMessages({ onOpenEnquiry }) {
                 <div>With warmest regards,</div>
                 <div className="leader-signoff-name">{leader.name}</div>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </main>

@@ -1,7 +1,16 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ShieldCheck, CalendarCheck } from 'lucide-react';
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  AnimatedDivider,
+} from '../components/MotionPrimitives';
+import { EASE_LUXURY } from '../utils/motionConstants';
 import './InfoCorner.css';
 
 const conductRules = [
@@ -45,86 +54,123 @@ export default function InfoCorner({ onOpenEnquiry }) {
     <div className="ic-page-wrapper">
       <InnerNavbar onOpenEnquiry={onOpenEnquiry} />
 
-      <section className="ic-hero-banner">
+      <section className="ic-hero-banner ehs-banner-ambient">
         <div className="ic-hero-inner">
-          <h1 className="ic-hero-title">Info Corner</h1>
-          <p className="ic-hero-subtitle">
-            Code of conduct, discipline guidelines, and student attendance policies for Emerald Heights School.
-          </p>
+          <TextReveal text="Info Corner" as="h1" className="ic-hero-title" immediate />
+          <AnimatedDivider delay={0.14} color="var(--ehs-gold-bright)" />
+          <Reveal variant="fadeUp" immediate delay={0.18}>
+            <p className="ic-hero-subtitle" style={{ marginTop: '14px' }}>
+              Code of conduct, discipline guidelines, and student attendance policies for Emerald Heights School.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <main className="ic-main-container">
-        <div className="ic-tabs-row">
+        <Reveal variant="fadeUp" immediate delay={0.14} className="ic-tabs-row">
           <button
             type="button"
             className={`ic-tab-btn ${activeTab === 'conduct' ? 'active' : ''}`}
             onClick={() => setActiveTab('conduct')}
           >
-            <ShieldCheck size={17} /> Code of Conduct
+            {activeTab === 'conduct' && (
+              <motion.span
+                layoutId="icTabPill"
+                className="ic-tab-pill"
+                transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+              />
+            )}
+            <span className="ic-tab-inner">
+              <ShieldCheck size={17} /> Code of Conduct
+            </span>
           </button>
           <button
             type="button"
             className={`ic-tab-btn ${activeTab === 'attendance' ? 'active' : ''}`}
             onClick={() => setActiveTab('attendance')}
           >
-            <CalendarCheck size={17} /> Students Attendance
+            {activeTab === 'attendance' && (
+              <motion.span
+                layoutId="icTabPill"
+                className="ic-tab-pill"
+                transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+              />
+            )}
+            <span className="ic-tab-inner">
+              <CalendarCheck size={17} /> Students Attendance
+            </span>
           </button>
-        </div>
+        </Reveal>
 
-        {activeTab === 'conduct' ? (
-          <div key="conduct" className="ic-rules-card">
-            <h2 className="ic-rules-header">
-              <ShieldCheck size={22} /> Code of Conduct for Students
-            </h2>
-            <div className="ic-rule-list">
-              {conductRules.map((rule, idx) => (
-                <div key={idx} className="ic-rule-item">
-                  <span className="ic-rule-num">{idx + 1}</span>
-                  <p className="ic-rule-text">{rule}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div key="attendance" className="ic-rules-card">
-            <h2 className="ic-rules-header">
-              <CalendarCheck size={22} /> Students Attendance
-            </h2>
-            <div className="ic-rule-list">
-              {attendanceRules.map((rule, idx) => (
-                <div key={idx} className="ic-rule-item">
-                  <span className="ic-rule-num">{idx + 1}</span>
-                  <p className="ic-rule-text">{rule}</p>
-                </div>
-              ))}
+        <AnimatePresence mode="wait">
+          {activeTab === 'conduct' ? (
+            <motion.div
+              key="conduct"
+              className="ic-rules-card"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.34, ease: EASE_LUXURY }}
+            >
+              <h2 className="ic-rules-header">
+                <ShieldCheck size={22} /> Code of Conduct for Students
+              </h2>
+              <StaggerGroup className="ic-rule-list" stagger={0.04} delay={0.04} safe>
+                {conductRules.map((rule, idx) => (
+                  <StaggerItem key={idx} className="ic-rule-item" y={12}>
+                    <span className="ic-rule-num">{idx + 1}</span>
+                    <p className="ic-rule-text">{rule}</p>
+                  </StaggerItem>
+                ))}
+              </StaggerGroup>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="attendance"
+              className="ic-rules-card"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.34, ease: EASE_LUXURY }}
+            >
+              <h2 className="ic-rules-header">
+                <CalendarCheck size={22} /> Students Attendance
+              </h2>
+              <StaggerGroup className="ic-rule-list" stagger={0.05} delay={0.04} safe>
+                {attendanceRules.map((rule, idx) => (
+                  <StaggerItem key={idx} className="ic-rule-item" y={12}>
+                    <span className="ic-rule-num">{idx + 1}</span>
+                    <p className="ic-rule-text">{rule}</p>
+                  </StaggerItem>
+                ))}
 
-              <div className="ic-rule-item">
-                <span className="ic-rule-num">8</span>
-                <div className="ic-rule-text" style={{ width: '100%' }}>
-                  <p>
-                    A student returning to school after suffering from an infection or contagious disease, must produce a doctor’s fitness certificate permitting him / her to do so. Students suffering from the diseases mentioned below, must observe the prescribed period of quarantine before returning to the school.
-                  </p>
-                  <div className="ic-quarantine-grid">
-                    {quarantineList.map((item) => (
-                      <div key={item.disease} className="ic-quarantine-box">
-                        <strong>{item.disease}</strong>
-                        <span>{item.period}</span>
-                      </div>
-                    ))}
+                <StaggerItem className="ic-rule-item" y={12}>
+                  <span className="ic-rule-num">8</span>
+                  <div className="ic-rule-text" style={{ width: '100%' }}>
+                    <p>
+                      A student returning to school after suffering from an infection or contagious disease, must produce a doctor’s fitness certificate permitting him / her to do so. Students suffering from the diseases mentioned below, must observe the prescribed period of quarantine before returning to the school.
+                    </p>
+                    <div className="ic-quarantine-grid">
+                      {quarantineList.map((item) => (
+                        <div key={item.disease} className="ic-quarantine-box">
+                          <strong>{item.disease}</strong>
+                          <span>{item.period}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </div>
+                </StaggerItem>
 
-              <div className="ic-rule-item">
-                <span className="ic-rule-num">9</span>
-                <p className="ic-rule-text">
-                  Repeated absence without leave or unexplained absence for more than six consecutive days renders the student liable to have his name struck off the rolls. Re-admission may be granted only on payment of fresh admission fee. Students who do not appear in their First Term &amp; Second Term assessments due to illness or some unforeseen mishap, will be eligible for the school badges at the discretion of the Principal.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
+                <StaggerItem className="ic-rule-item" y={12}>
+                  <span className="ic-rule-num">9</span>
+                  <p className="ic-rule-text">
+                    Repeated absence without leave or unexplained absence for more than six consecutive days renders the student liable to have his name struck off the rolls. Re-admission may be granted only on payment of fresh admission fee. Students who do not appear in their First Term &amp; Second Term assessments due to illness or some unforeseen mishap, will be eligible for the school badges at the discretion of the Principal.
+                  </p>
+                </StaggerItem>
+              </StaggerGroup>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
 
       <Footer onOpenEnquiry={onOpenEnquiry} />

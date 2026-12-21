@@ -1,5 +1,12 @@
 import InnerNavbar from '../components/InnerNavbar';
 import Footer from '../components/Footer';
+import {
+  Reveal,
+  TextReveal,
+  StaggerGroup,
+  StaggerItem,
+  AnimatedDivider,
+} from '../components/MotionPrimitives';
 import './AdmissionProcedure.css';
 
 export default function AdmissionProcedure({ onOpenEnquiry }) {
@@ -13,75 +20,101 @@ export default function AdmissionProcedure({ onOpenEnquiry }) {
 
       <main className="admission-main-content">
         <div className="admission-container">
-          <div className="admission-card">
-            <h2 className="admission-section-heading">
-              1. Procure the prospectus and register your ward
-            </h2>
-            <p className="admission-text">
-              Procure the prospectus from the school office on any working day between 9.00 am and
-              2.00 pm. It can either be collected personally or a proxy can be deputed to collect
-              the same on your behalf. The set of forms (in the prospectus) need to be submitted
-              with necessary documents for registration. On submission of the registration form to
-              the front desk of the school, necessary information shall be intimated to you.
-            </p>
-
-            <h2 className="admission-section-heading">2. Online Registration Facility</h2>
-            <p className="admission-text">
-              Please log on to <strong>https://www.emeraldakola.com/admission-procedure.php</strong>{' '}
-              for availing online registration facility. Please furnish the details requested.
-              Please click the payment and registration option for completing the online
-              registration process. On successful completion of the procedure, a confirmation mail
-              will be sent to you. The parent must visit the school front office (with the online
-              generated receipt which also has the registration number) to complete the pre admission
-              formalities beyond which necessary information shall be intimated to you by the front
-              office.
-            </p>
-
-            <h2 className="admission-section-heading">Documents required for Registration</h2>
-            <ul className="admission-doc-list">
-              <li>1. Transfer Certificate - In Original (From Class II Onwards)</li>
-              <li>2. Caste Certificate (If Applicable)</li>
-              <li>3. Birth Certificate - In Original (Upto class I)</li>
-              <li>4. Migration Certificate (XI)</li>
-              <li>5. Aadhar Card (Optional)</li>
-              <li>6. Report Card</li>
-              <li>7. Latest Photographs (Name mentioned backside)</li>
-            </ul>
-
-            <h2 className="admission-section-heading">Interaction Schedule</h2>
-            <p className="admission-text">
-              On submission form, date &amp; time of interaction will be intimated. On the day of
-              interaction, child has to visit the school along with both the parents at the
-              scheduled allotted time.
-            </p>
-
-            <h2 className="admission-section-heading">Admission</h2>
-            <p className="admission-text">
-              After successful interaction, ward would be granted provisional admission and will have
-              to complete the balance process and deposit the fees within the given time.
-              <br />
-              The admission shall be considered as provisional till such time all the relevant
-              documents are submitted and the process is completed within the given stipulated time.
-            </p>
-
-            <h2 className="admission-section-heading">Documents Required for Admission.</h2>
-            <ul className="admission-doc-list">
-              <li>1. Transfer Certificate - In Original (From Class II Onwards)</li>
-              <li>2. Caste Certificate (If Applicable)</li>
-              <li>3. Birth Certificate - In Original (Upto class I)</li>
-              <li>4. Migration Certificate (XI)</li>
-              <li>5. Aadhar Card (Optional)</li>
-              <li>6. Report Card</li>
-              <li>7. Latest Photographs (Name mentioned backside)</li>
-            </ul>
+          <div className="admission-page-header">
+            <Reveal variant="fadeUp" immediate>
+              <span className="section-eyebrow">Admissions</span>
+            </Reveal>
+            <TextReveal
+              text="Admission Procedure"
+              as="h1"
+              className="admission-page-title"
+              immediate
+              delay={0.05}
+            />
+            <AnimatedDivider delay={0.18} />
           </div>
 
-          <div className="admission-card">
+          <Reveal variant="fadeUp" immediate safe className="admission-card">
+            <Reveal variant="fadeUp" immediate delay={0.08}>
+              <h2 className="admission-section-heading">
+                1. Procure the prospectus and register your ward
+              </h2>
+              <p className="admission-text">
+                Procure the prospectus from the school office on any working day between 9.00 am and
+                2.00 pm. It can either be collected personally or a proxy can be deputed to collect
+                the same on your behalf. The set of forms (in the prospectus) need to be submitted
+                with necessary documents for registration. On submission of the registration form to
+                the front desk of the school, necessary information shall be intimated to you.
+              </p>
+            </Reveal>
+
+            <Reveal variant="fadeUp" safe delay={0.06}>
+              <h2 className="admission-section-heading">2. Online Registration Facility</h2>
+              <p className="admission-text">
+                Please log on to <strong>https://www.emeraldakola.com/admission-procedure.php</strong>{' '}
+                for availing online registration facility. Please furnish the details requested.
+                Please click the payment and registration option for completing the online
+                registration process. On successful completion of the procedure, a confirmation mail
+                will be sent to you. The parent must visit the school front office (with the online
+                generated receipt which also has the registration number) to complete the pre admission
+                formalities beyond which necessary information shall be intimated to you by the front
+                office.
+              </p>
+            </Reveal>
+
+            <Reveal variant="fadeUp" safe delay={0.06}>
+              <h2 className="admission-section-heading">Documents required for Registration</h2>
+            </Reveal>
+            <StaggerGroup as="ul" className="admission-doc-list" stagger={0.05} safe>
+              <StaggerItem as="li" y={12}>1. Transfer Certificate - In Original (From Class II Onwards)</StaggerItem>
+              <StaggerItem as="li" y={12}>2. Caste Certificate (If Applicable)</StaggerItem>
+              <StaggerItem as="li" y={12}>3. Birth Certificate - In Original (Upto class I)</StaggerItem>
+              <StaggerItem as="li" y={12}>4. Migration Certificate (XI)</StaggerItem>
+              <StaggerItem as="li" y={12}>5. Aadhar Card (Optional)</StaggerItem>
+              <StaggerItem as="li" y={12}>6. Report Card</StaggerItem>
+              <StaggerItem as="li" y={12}>7. Latest Photographs (Name mentioned backside)</StaggerItem>
+            </StaggerGroup>
+
+            <Reveal variant="fadeUp" safe delay={0.06}>
+              <h2 className="admission-section-heading">Interaction Schedule</h2>
+              <p className="admission-text">
+                On submission form, date &amp; time of interaction will be intimated. On the day of
+                interaction, child has to visit the school along with both the parents at the
+                scheduled allotted time.
+              </p>
+            </Reveal>
+
+            <Reveal variant="fadeUp" safe delay={0.06}>
+              <h2 className="admission-section-heading">Admission</h2>
+              <p className="admission-text">
+                After successful interaction, ward would be granted provisional admission and will have
+                to complete the balance process and deposit the fees within the given time.
+                <br />
+                The admission shall be considered as provisional till such time all the relevant
+                documents are submitted and the process is completed within the given stipulated time.
+              </p>
+            </Reveal>
+
+            <Reveal variant="fadeUp" safe delay={0.06}>
+              <h2 className="admission-section-heading">Documents Required for Admission.</h2>
+            </Reveal>
+            <StaggerGroup as="ul" className="admission-doc-list" stagger={0.05} safe>
+              <StaggerItem as="li" y={12}>1. Transfer Certificate - In Original (From Class II Onwards)</StaggerItem>
+              <StaggerItem as="li" y={12}>2. Caste Certificate (If Applicable)</StaggerItem>
+              <StaggerItem as="li" y={12}>3. Birth Certificate - In Original (Upto class I)</StaggerItem>
+              <StaggerItem as="li" y={12}>4. Migration Certificate (XI)</StaggerItem>
+              <StaggerItem as="li" y={12}>5. Aadhar Card (Optional)</StaggerItem>
+              <StaggerItem as="li" y={12}>6. Report Card</StaggerItem>
+              <StaggerItem as="li" y={12}>7. Latest Photographs (Name mentioned backside)</StaggerItem>
+            </StaggerGroup>
+          </Reveal>
+
+          <Reveal variant="fadeUp" safe className="admission-card">
             <p className="table-group-label" style={{ marginTop: 0 }}>
               AGE CRITERIA FOR ADMISSIONS 2022-2023
             </p>
             <div className="table-responsive-wrap">
-              <table className="ehs-data-table left-align">
+              <table className="ehs-data-table left-align ehs-table-animated">
                 <thead>
                   <tr>
                     <th colSpan={3}>AGE CRITERIA FOR ADMISSIONS 2022-2023</th>
@@ -139,7 +172,7 @@ export default function AdmissionProcedure({ onOpenEnquiry }) {
 
             <p className="table-group-label">SUBJECT CHOICE IN GRADE XI &amp; XII (2022-2023)</p>
             <div className="table-responsive-wrap" style={{ maxWidth: '740px' }}>
-              <table className="ehs-data-table subject-table">
+              <table className="ehs-data-table subject-table ehs-table-animated">
                 <thead>
                   <tr>
                     <th colSpan={6} className="stream-banner">
@@ -196,7 +229,7 @@ export default function AdmissionProcedure({ onOpenEnquiry }) {
             </div>
 
             <div className="table-responsive-wrap" style={{ maxWidth: '740px' }}>
-              <table className="ehs-data-table subject-table">
+              <table className="ehs-data-table subject-table ehs-table-animated">
                 <thead>
                   <tr>
                     <th colSpan={4} className="stream-banner">
@@ -249,7 +282,7 @@ export default function AdmissionProcedure({ onOpenEnquiry }) {
 
             <p className="table-group-label">SUBJECT CHOICE IN GRADE IX (2022-2023)</p>
             <div className="table-responsive-wrap" style={{ maxWidth: '740px' }}>
-              <table className="ehs-data-table subject-table">
+              <table className="ehs-data-table subject-table ehs-table-animated">
                 <thead>
                   <tr>
                     <th colSpan={4} className="stream-banner">
@@ -302,7 +335,7 @@ export default function AdmissionProcedure({ onOpenEnquiry }) {
 
             <p className="table-group-label">SUBJECT CHOICE IN GRADE X (2022-2023)</p>
             <div className="table-responsive-wrap" style={{ maxWidth: '740px' }}>
-              <table className="ehs-data-table subject-table">
+              <table className="ehs-data-table subject-table ehs-table-animated">
                 <thead>
                   <tr>
                     <th colSpan={4} className="stream-banner">
@@ -355,7 +388,7 @@ export default function AdmissionProcedure({ onOpenEnquiry }) {
 
             <p className="table-group-label">SUBJECT CHOICE IN GRADE VI to VIII (2022-2023)</p>
             <div className="table-responsive-wrap" style={{ maxWidth: '740px', marginBottom: 0 }}>
-              <table className="ehs-data-table subject-table">
+              <table className="ehs-data-table subject-table ehs-table-animated">
                 <thead>
                   <tr>
                     <th colSpan={2} className="stream-banner">
@@ -400,7 +433,7 @@ export default function AdmissionProcedure({ onOpenEnquiry }) {
                 </tbody>
               </table>
             </div>
-          </div>
+          </Reveal>
         </div>
       </main>
 

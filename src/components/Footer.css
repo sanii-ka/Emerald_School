@@ -1,9 +1,10 @@
 .site-footer {
-  background-color: var(--ehs-slate, #1b3831);
+  background-color: rgba(27, 56, 49, 0.92);
   color: var(--ehs-white, #ffffff);
   padding-top: 64px;
   width: 100%;
   margin-top: auto;
+  border-top: 3px solid var(--ehs-gold, #d97757);
 }
 
 .footer-main-grid {
@@ -11,14 +12,14 @@
   margin: 0 auto;
   padding: 0 24px 52px 24px;
   display: grid;
-  grid-template-columns: 200px 1.4fr 1fr;
+  grid-template-columns: 210px 1.4fr 1fr;
   gap: 44px;
   align-items: start;
 }
 
 .footer-logo-box {
   background-color: var(--ehs-white, #ffffff);
-  padding: 16px 18px;
+  padding: 18px 18px;
   border-radius: var(--radius-md, 14px);
   display: flex;
   flex-direction: column;
@@ -28,6 +29,7 @@
   width: 100%;
   box-shadow: var(--shadow-md, 0 10px 28px rgba(0, 0, 0, 0.12));
   text-decoration: none;
+  transition: box-shadow 0.3s ease;
 }
 
 .footer-logo-emblem {
@@ -44,7 +46,13 @@
   align-items: center;
   justify-content: center;
   border: 2px solid var(--ehs-gold, #d97757);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.footer-logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .footer-logo-title {
@@ -70,7 +78,8 @@
   line-height: 1.25;
 }
 
-.footer-contact-col h3 {
+.footer-contact-col h3,
+.footer-info-col h3 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 24px;
   font-weight: 700;
@@ -79,14 +88,16 @@
   line-height: 1.25;
 }
 
-.footer-contact-col p {
+.footer-contact-col p,
+.footer-info-col p {
   font-size: 14px;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.88);
   margin-bottom: 6px;
 }
 
-.footer-contact-col strong {
+.footer-contact-col strong,
+.footer-info-col strong {
   color: var(--ehs-gold-bright, #e58a6b);
   font-weight: 600;
 }
@@ -97,18 +108,21 @@
   align-items: flex-end;
 }
 
-.social-icons-row {
+.social-icons-row,
+.footer-social-row {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 22px;
 }
 
-.social-square {
-  width: 36px;
-  height: 36px;
+.social-square,
+.footer-social-btn {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background-color: var(--ehs-green, #2d6a5b);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--ehs-white, #ffffff);
   display: inline-flex;
   align-items: center;
@@ -116,15 +130,17 @@
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.social-square:hover {
+.social-square:hover,
+.footer-social-btn:hover {
   background-color: var(--ehs-gold, #d97757);
-  transform: translateY(-2px);
+  border-color: var(--ehs-gold, #d97757);
 }
 
-.footer-quick-links {
+.footer-quick-links,
+.footer-links-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -134,27 +150,53 @@
   gap: 10px;
 }
 
-.footer-quick-links li {
+.footer-quick-links li,
+.footer-links-list li {
   margin: 0;
 }
 
-.footer-quick-links a {
+.footer-quick-links a,
+.footer-links-list a {
+  position: relative;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.4px;
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   display: inline-block;
-  transition: color 0.2s ease, transform 0.2s ease;
+  padding-bottom: 2px;
+  transition:
+    color 0.24s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.footer-quick-links a:hover {
+.footer-quick-links a::after,
+.footer-links-list a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--ehs-gold-bright, #e58a6b);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-quick-links a:hover,
+.footer-links-list a:hover {
   color: var(--ehs-gold-bright, #e58a6b);
-  transform: translateX(-3px);
+  transform: translateX(-4px);
+}
+
+.footer-quick-links a:hover::after,
+.footer-links-list a:hover::after {
+  transform: scaleX(1);
 }
 
 .footer-bottom-bar {
-  background-color: #132823;
+  background-color: rgba(19, 40, 35, 0.94);
   color: rgba(255, 255, 255, 0.8);
   text-align: center;
   padding: 18px 16px;
@@ -181,7 +223,8 @@
   }
 
   .footer-links-col,
-  .footer-quick-links {
+  .footer-quick-links,
+  .footer-links-list {
     align-items: center;
   }
 }
